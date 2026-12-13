@@ -44,9 +44,8 @@
         </p>
         <div class="actions">
           <a class="btn" href="tel:+390861842859">Chiama 0861 842859</a>
-          <button class="btn btn-install" id="install-btn" type="button">Scarica l'app</button>
+          <button class="btn btn-install install-trigger" type="button">Scarica l'app</button>
           <a class="btn btn-ghost" href="#dove">Orari e indirizzo</a>
-          <p class="install-help" id="install-help" hidden></p>
         </div>
         <p class="note">Sant'Egidio alla Vibrata (TE) · Viale Kennedy, 301</p>
       </div>
@@ -280,6 +279,12 @@
     </section>
   </main>
 
+
+  <div class="install-bar" id="install-bar">
+    <button class="btn btn-install install-trigger" type="button">Scarica l'app</button>
+    <ol class="install-steps" id="install-steps" hidden></ol>
+  </div>
+
   <footer>
     <p>Tulini Gianni Centro Revisioni · Viale Kennedy 301, Sant'Egidio alla Vibrata · 0861 842859</p>
   </footer>
@@ -310,28 +315,36 @@
       navigator.serviceWorker.register("sw.js").catch(() => {});
     }
     let installEvent = null;
-    const installBtn = document.querySelector("#install-btn");
-    const installHelp = document.querySelector("#install-help");
+    const installBar = document.querySelector("#install-bar");
+    const installSteps = document.querySelector("#install-steps");
+    const installButtons = document.querySelectorAll(".install-trigger");
     window.addEventListener("beforeinstallprompt", (event) => {
       event.preventDefault();
       installEvent = event;
     });
     const standalone = window.matchMedia("(display-mode: standalone)").matches
       || window.navigator.standalone === true;
-    if (standalone && installBtn) installBtn.hidden = true;
-    installBtn?.addEventListener("click", async () => {
-      if (installEvent) {
-        installEvent.prompt();
-        await installEvent.userChoice;
-        installEvent = null;
-        installHelp.hidden = true;
-        return;
-      }
-      const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
-      installHelp.textContent = ios
-        ? "Tocca Condividi, poi Aggiungi a Home."
-        : "Tocca i tre puntini di Chrome e scegli Installa app oppure Aggiungi a schermata Home.";
-      installHelp.hidden = false;
+    if (standalone) {
+      if (installBar) installBar.hidden = true;
+      installButtons.forEach((button) => { button.hidden = true; });
+    }
+    installButtons.forEach((button) => {
+      button.addEventListener("click", async () => {
+        if (installEvent) {
+          installEvent.prompt();
+          await installEvent.userChoice;
+          installEvent = null;
+          installSteps.hidden = true;
+          return;
+        }
+        const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        const steps = ios
+          ? ["Tocca Condividi, in basso.", "Scegli Aggiungi a Home.", "Conferma Aggiungi."]
+          : ["Tocca i tre puntini in alto.", "Scegli Installa app.", "Conferma."];
+        installSteps.innerHTML = steps.map((step) => `<li>${step}</li>`).join("");
+        installSteps.hidden = false;
+        installBar?.scrollIntoView({ block: "nearest" });
+      });
     });
 
     const btn = document.querySelector(".menu-btn");

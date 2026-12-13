@@ -424,4 +424,35 @@ html[data-theme="dark"] .price-card {
 }
 
 .btn-install { background: #1e3a4c; }
-.install-help { flex-basis: 100%; margin: 0.2rem 0 0; color: var(--muted); font-size: 0.92rem; }
+.install-bar { display: none; }
+@media (max-width: 800px) {
+  .actions .btn-install { display: none; }
+  .install-bar {
+    display: block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+    background: var(--header);
+    border-top: 1px solid var(--line);
+  }
+  .install-bar .btn-install {
+    display: flex;
+    width: 100%;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.05rem;
+  }
+  .install-steps {
+    margin: 0.8rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .install-steps li {
+    margin: 0.35rem 0;
+  }
+  body { padding-bottom: 5.5rem; }
+}
