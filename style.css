@@ -422,3 +422,6 @@ html[data-theme="dark"] .price-card {
   color: var(--muted);
   margin: 0.6rem 0 0;
 }
+
+.btn-install { background: #1e3a4c; }
+.install-help { flex-basis: 100%; margin: 0.2rem 0 0; color: var(--muted); font-size: 0.92rem; }
