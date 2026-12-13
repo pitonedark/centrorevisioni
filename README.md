@@ -16,3 +16,10 @@ Crea la cartella `images`, carica le foto e in `index.html` aggiungi, per esempi
 ```html
 <img src="images/officina.jpg" alt="Ingresso del centro revisioni">
 ```
+
+
+## App
+
+La versione per telefono sta nella cartella `app/`. Il sito in questa root non cambia: GitHub Pages continua a pubblicare `index.html`.
+
+C’è anche una copia nel repository privato [centro-revisioni-app](https://github.com/pitonedark/centro-revisioni-app).
